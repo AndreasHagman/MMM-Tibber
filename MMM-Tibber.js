@@ -150,8 +150,13 @@ Module.register("MMM-Tibber", {
     tableWidth: null,
     accumulatedPowerUnit: "kWh",
     accumulatedCostCurrency: "Kr",
+    accumulatedPowerAndCostTextSize: "1.2em",
     tableLabelColor: "#666666",
     tableValueColor: "#e6e600",
+    // Current power text (shown instead of / alongside the power gauge)
+    currentPowerTitle: "", // Falls back to translate("CURRENT POWER") if empty
+    currentPowerUnit: "W",
+    currentPowerTextSize: "1.6em",
     // Consumption parts
     showConsumptionParts: true,
     consumptionParts: []
@@ -486,12 +491,28 @@ Module.register("MMM-Tibber", {
   },
 
   updateTable: function (subData) {
+    // Current power (live value, same number the power gauge used to show)
+    const currentPower = document.getElementById(
+      "current-power-" + this.identifier + "-value"
+    );
+    if (currentPower) {
+      currentPower.innerHTML = Math.round(subData.power);
+    }
+
+    const currentPowerUnit = document.getElementById(
+      "current-power-" + this.identifier + "-unit"
+    );
+    if (currentPowerUnit) {
+      currentPowerUnit.innerHTML = this.config.currentPowerUnit;
+    }
+
     // Accumulated power
     const accumulatedPower = document.getElementById(
       "acc-power-" + this.identifier + "-value"
     );
     if (accumulatedPower) {
       accumulatedPower.innerHTML = Math.round(subData.accumulatedConsumption);
+      accumulatedPower.style.fontSize = this.config.accumulatedPowerAndCostTextSize;
     }
 
     const accumulatedPowerUnit = document.getElementById(
@@ -499,6 +520,7 @@ Module.register("MMM-Tibber", {
     );
     if (accumulatedPowerUnit) {
       accumulatedPowerUnit.innerHTML = this.config.accumulatedPowerUnit;
+      accumulatedPowerUnit.style.fontSize = this.config.accumulatedPowerAndCostTextSize;
     }
 
     // Accumulated cost
@@ -513,6 +535,7 @@ Module.register("MMM-Tibber", {
               subData.accumulatedConsumption
             : 0)
       );
+      accumulatedCost.style.fontSize = this.config.accumulatedPowerAndCostTextSize;
     }
 
     const accumulatedCostUnit = document.getElementById(
@@ -521,6 +544,7 @@ Module.register("MMM-Tibber", {
     if (accumulatedCostUnit) {
       accumulatedCostUnit.innerHTML =
         this.config.accumulatedCostCurrency || subData.currency;
+      accumulatedCostUnit.style.fontSize = this.config.accumulatedPowerAndCostTextSize;
     }
   },
 

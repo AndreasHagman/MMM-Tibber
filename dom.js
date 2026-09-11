@@ -71,7 +71,7 @@ function dom(moduleId, config, translate) {
   table.setAttribute("id", "table-" + moduleId);
   table.setAttribute(
     "style",
-    "width: " + config.tableWidth + "px; padding-above: 30px;"
+    "width: " + config.tableWidth + "px; padding-above: 10px;"
   );
 
   const tTable = document.createElement("table");
@@ -79,17 +79,23 @@ function dom(moduleId, config, translate) {
   const tRow = document.createElement("tr");
   const columnElementType = config.tableVertical ? "tr" : "td";
 
-  const tCol1 = document.createElement(columnElementType);
-  addTable(tCol1, translate("POWER TODAY"), "acc-power-" + moduleId, config);
-  tRow.appendChild(tCol1);
-
-  // const tCol2 = document.createElement(columnElementType);
-  // addTable(tCol2, "Current price", "current-price-" + moduleId, config);
-  // tRow.appendChild(tCol2);
+  const tColCurrentPower = document.createElement(columnElementType);
+  addTable(
+    tColCurrentPower,
+    config.currentPowerTitle || translate("CURRENT POWER"),
+    "current-power-" + moduleId,
+    config,
+    config.currentPowerTextSize
+  );
+  tRow.appendChild(tColCurrentPower);
 
   const tCol3 = document.createElement(columnElementType);
   addTable(tCol3, translate("COST TODAY"), "acc-cost-" + moduleId, config);
   tRow.appendChild(tCol3);
+
+  const tCol1 = document.createElement(columnElementType);
+  addTable(tCol1, translate("POWER TODAY"), "acc-power-" + moduleId, config);
+  tRow.appendChild(tCol1);
 
   tTable.appendChild(tRow);
   table.appendChild(tTable);
@@ -105,17 +111,20 @@ function dom(moduleId, config, translate) {
   return wrapper;
 }
 
-function addTable(tRow, labelText, id, config) {
+function addTable(tRow, labelText, id, config, fontSize) {
+  const textSize = fontSize || config.accumulatedPowerAndCostTextSize;
+
   // Label
   const label = document.createElement("td");
   label.innerHTML = labelText + ": ";
-  label.className = "align-left small-dimmed";
+  label.className = "align-left dimmed";
   label.setAttribute(
     "style",
     "white-space: nowrap; padding-left: 20px; color: " +
       config.tableLabelColor +
       ";"
   );
+  label.style.fontSize = textSize;
   tRow.appendChild(label);
 
   // Value
@@ -130,15 +139,17 @@ function addTable(tRow, labelText, id, config) {
       config.tableValueColor +
       ";"
   );
+  value.style.fontSize = textSize;
   tRow.appendChild(value);
 
   // Unit
   const unit = document.createElement("td");
   unit.id = id + "-unit";
   unit.innerHTML = "";
-  unit.className = "align-left small-dimmed";
+  unit.className = "align-left dimmed";
   unit.style.color = config.tableLabelColor;
   unit.style.whiteSpace = "nowrap";
   unit.style.width = "99%";
+  unit.style.fontSize = textSize;
   tRow.appendChild(unit);
 }

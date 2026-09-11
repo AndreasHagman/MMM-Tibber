@@ -13,6 +13,15 @@ function drawPowerGauge(
   const powerGauge = Highcharts.chart(
     "power-" + moduleId,
     Highcharts.merge(gaugeOptions, {
+      // --- Add Chart Size Configuration ---
+      chart: {
+        //width: 250,    // Desired width in pixels
+        //height: 140,   // Desired height in pixels
+        // You can add other chart options here too, like:
+        // backgroundColor: 'transparent', // Example
+        // plotBorderWidth: 0,          // Example
+        // plotShadow: false             // Example
+      },
       yAxis: {
         min: 0,
         max: config.powerGaugeMaxValue,
