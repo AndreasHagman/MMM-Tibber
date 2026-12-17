@@ -4,5 +4,7 @@
   "CURRENT POWER": "Current power",
   "POWER": "Power",
   "VOLTAGE": "Voltage",
-  "CURRENT": "Current"
+  "CURRENT": "Current",
+  "COST PER DAY": "Cost per day",
+  "SUM DAYS": "Last {days} days"
 }

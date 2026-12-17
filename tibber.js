@@ -70,9 +70,10 @@ const tibber = async function (tibberToken) {
     return res;
   };
 
-  const perHour = async function (homeId, hoursHistory = 24) {
+  const perHour = async function (homeId, hoursHistory = 24, dailyDays = 7) {
     const query = dataPerHourQuery
       .replace("HISTHOURS", hoursHistory)
+      .replace("DAILYDAYS", dailyDays)
       .replace("HOMEID", homeId);
     const res = await tibberGqlQuery(query);
     if (!res.data || !res.data.data) {

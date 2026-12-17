@@ -7,6 +7,7 @@ Module.register("MMM-Tibber", {
       "dom.js",
       "draw-graphs.js",
       "tibber-data.js",
+      "daily-cost.js",
       "draw_power_gauge.js",
       "draw_voltage_gauge.js",
       "draw_current_gauge.js",
@@ -157,6 +158,13 @@ Module.register("MMM-Tibber", {
     currentPowerTitle: "", // Falls back to translate("CURRENT POWER") if empty
     currentPowerUnit: "W",
     currentPowerTextSize: "1.6em",
+    // Daily cost bars (cost per day for the last complete days)
+    showDailyCost: false,
+    dailyCostDays: 7,
+    dailyCostTitle: "", // Falls back to translate("COST PER DAY"); null hides the title
+    dailyCostBarColor: "#e6e600",
+    dailyCostBarHeight: 70, // Max bar height in px
+    dailyCostShowSum: true,
     // Consumption parts
     showConsumptionParts: true,
     consumptionParts: []
@@ -252,6 +260,10 @@ Module.register("MMM-Tibber", {
         this.log("Got Tibber data: ");
         this.log(payload);
         const additionalCosts = this.sumAdditionalCosts(this.config);
+        if (this.config.showDailyCost) {
+          this.dailyCostData = payload.dailyCost;
+          this.renderDailyCost();
+        }
         if (this.config.showConsumption || this.config.showPrice) {
           clearInterval(this.interval);
           drawGraphs(
@@ -281,6 +293,9 @@ Module.register("MMM-Tibber", {
 
   getDom: function () {
     setTimeout(() => {
+      if (this.config.showDailyCost && this.dailyCostData) {
+        this.renderDailyCost();
+      }
       this.powerDrawing = this.config.showPowerGauge
         ? drawPowerGauge(
             this.identifier,
@@ -319,6 +334,15 @@ Module.register("MMM-Tibber", {
     return dom(this.identifier, this.config, (word) => {
       return this.translate(word);
     });
+  },
+
+  renderDailyCost: function () {
+    renderDailyCost(
+      document.getElementById("daily-cost-" + this.identifier),
+      this.dailyCostData,
+      this.config,
+      (word) => this.translate(word)
+    );
   },
 
   showHour: function (hour, now) {

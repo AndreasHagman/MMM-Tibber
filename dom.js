@@ -108,6 +108,14 @@ function dom(moduleId, config, translate) {
   showGraphs && config.gaugesAbove && wrapper.appendChild(graphs);
   showTable && wrapper.appendChild(table);
 
+  // Daily cost bars (filled in by renderDailyCost when data arrives)
+  if (config.showDailyCost) {
+    const daily = document.createElement("div");
+    daily.setAttribute("id", "daily-cost-" + moduleId);
+    daily.className = "tibber-daily";
+    wrapper.appendChild(daily);
+  }
+
   return wrapper;
 }
 

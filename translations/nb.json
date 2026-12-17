@@ -4,5 +4,7 @@
   "CURRENT POWER": "Nåværende forbruk",
   "POWER": "Effekt",
   "VOLTAGE": "Spenning",
-  "CURRENT": "Strøm"
+  "CURRENT": "Strøm",
+  "COST PER DAY": "Kostnad per dag",
+  "SUM DAYS": "Siste {days} dager"
 }

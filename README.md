@@ -229,6 +229,22 @@ You can hide those parts of the module that you dont want to see, for example:
 
 You can hide each part by setting the config variable to `false`.
 
+### Daily cost bars
+
+Set `showDailyCost: true` to show small bars below the table with the electricity cost per day for the
+last complete days (today is already in the table). Each bar is labelled with the amount and weekday, with a sum below.
+The cost is Tibber's daily cost plus `additionalCostPerKWH` × consumption when `includeAdditionalCostsInPrice` is true,
+the same rule as "cost today".
+
+| Option               | Default     | Description                                      |
+| -------------------- | ----------- | ------------------------------------------------ |
+| `showDailyCost`      | `false`     | Show the daily cost bars                         |
+| `dailyCostDays`      | `7`         | Number of complete days (1–31)                   |
+| `dailyCostTitle`     | `""`        | Title; empty uses "Cost per day", `null` hides it |
+| `dailyCostBarColor`  | `"#e6e600"` | Bar colour                                       |
+| `dailyCostBarHeight` | `70`        | Height in px of the highest bar                  |
+| `dailyCostShowSum`   | `true`      | Show the sum of the shown days                   |
+
 ### Include additional costs
 
 Normally the electricity cost received from Tibber is only a fraction of the total electricity cost. You can add additional costs to show real costs. Example:

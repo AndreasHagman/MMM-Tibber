@@ -51,8 +51,16 @@ const dataPerHourQuery = `
           consumptionUnit
         }
       }
+      daily: consumption(resolution: DAILY, last: DAILYDAYS) {
+        nodes {
+          from
+          to
+          cost
+          consumption
+        }
+      }
     }
-  }  
+  }
  }`;
 
 const liveQuery = `
