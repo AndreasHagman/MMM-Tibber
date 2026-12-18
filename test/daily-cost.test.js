@@ -39,3 +39,33 @@ test("barHeights scales to max with a visible minimum", () => {
 	assert.deepEqual(barHeights([], 60, 2), []);
 	assert.deepEqual(barHeights([0, 0], 60, 2), [2, 2]);
 });
+
+const { monthToDate } = require("../daily-cost.js");
+
+test("monthToDate sums complete days in the current month plus today", () => {
+	const days = [
+		{ from: "2026-11-30T00:00:00.000+01:00", cost: 100, consumption: 50 },
+		{ from: "2026-12-01T00:00:00.000+01:00", cost: 60, consumption: 30 },
+		{ from: "2026-12-02T00:00:00.000+01:00", cost: 40, consumption: 20 }
+	];
+	const now = new Date(2026, 11, 3, 12, 0); // local time, 3 Dec
+	const res = monthToDate(days, now, { cost: 10, consumption: 5 });
+	assert.equal(res.cost, 110);
+	assert.equal(res.consumption, 55);
+});
+
+test("monthToDate works without today's data and on the first of the month", () => {
+	const days = [{ from: "2026-11-30T00:00:00.000+01:00", cost: 100, consumption: 50 }];
+	const res = monthToDate(days, new Date(2026, 11, 1, 0, 30), null);
+	assert.deepEqual(res, { cost: 0, consumption: 0 });
+	assert.deepEqual(monthToDate(undefined, new Date(), { cost: 2, consumption: 1 }), { cost: 2, consumption: 1 });
+});
+
+const { weekdayLabel, monthLabel } = require("../daily-cost.js");
+
+test("weekday and month labels follow the language", () => {
+	assert.equal(weekdayLabel("2026-12-18T12:00:00.000+01:00", "nb"), "Fr");
+	assert.equal(weekdayLabel("2026-12-18T12:00:00.000+01:00", "en"), "Fr");
+	assert.equal(monthLabel(new Date(2026, 11, 18), "nb"), "Desember");
+	assert.equal(monthLabel(new Date(2026, 11, 18), "en"), "December");
+});

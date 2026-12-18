@@ -26,11 +26,27 @@
     gap: 12px;
 }
 
+.tibber-daily-chart.tibber-daily-pair {
+    gap: 8px;
+}
+
 .tibber-daily-col {
     display: flex;
     flex-direction: column;
     align-items: center;
     min-width: 40px;
+}
+
+.tibber-daily-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+}
+
+.tibber-daily-barwrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .tibber-daily-value {
@@ -43,6 +59,34 @@
     width: 28px;
     border-radius: 3px 3px 0 0;
     opacity: 0.85;
+}
+
+/* Paired bars: two narrow bars per day, same overall width as a single bar column. */
+.tibber-daily-pair .tibber-daily-value {
+    font-size: 0.68em;
+    min-width: 21px;
+    text-align: center;
+}
+
+.tibber-daily-pair .tibber-daily-bar {
+    width: 18px;
+}
+
+.tibber-daily-pair .tibber-daily-kwh .tibber-daily-value {
+    color: #9fd8ff;
+}
+
+.tibber-daily-legend {
+    margin-left: 10px;
+}
+
+.tibber-daily-swatch {
+    display: inline-block;
+    width: 0.7em;
+    height: 0.7em;
+    margin-right: 4px;
+    border-radius: 2px;
+    vertical-align: baseline;
 }
 
 .tibber-daily-day {

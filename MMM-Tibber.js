@@ -164,7 +164,10 @@ Module.register("MMM-Tibber", {
     dailyCostTitle: "", // Falls back to translate("COST PER DAY"); null hides the title
     dailyCostBarColor: "#e6e600",
     dailyCostBarHeight: 70, // Max bar height in px
-    dailyCostShowSum: true,
+    dailyCostShowSum: true, // false hides the summary line
+    dailyCostSummary: "month", // "month" (kWh and cost so far this month), "days" (sum of shown days) or "none"
+    showDailyConsumption: true, // kWh bar next to each cost bar
+    dailyConsumptionBarColor: "#6ec6ff",
     // Consumption parts
     showConsumptionParts: true,
     consumptionParts: []
@@ -341,7 +344,9 @@ Module.register("MMM-Tibber", {
       document.getElementById("daily-cost-" + this.identifier),
       this.dailyCostData,
       this.config,
-      (word) => this.translate(word)
+      (word) => this.translate(word),
+      this.todayUsage,
+      (typeof config !== "undefined" && config.language) || "en"
     );
   },
 
@@ -353,10 +358,31 @@ Module.register("MMM-Tibber", {
   },
 
   updateSubData: function (subData) {
+    this.config.showDailyCost && this.updateTodayUsage(subData);
     this.powerDrawing && this.updatePowerGauge(subData);
     this.voltageDrawing && this.updateVoltageGauge(subData);
     this.currentDrawing && this.updateCurrentGauge(subData);
     this.config.showTable && this.updateTable(subData);
+  },
+
+  // Today's running total, used for the month-to-date line under the daily bars.
+  updateTodayUsage: function (subData) {
+    if (typeof subData.accumulatedConsumption !== "number" || typeof subData.accumulatedCost !== "number") return;
+    const usage = {
+      consumption: subData.accumulatedConsumption,
+      cost:
+        subData.accumulatedCost +
+        (this.config.includeAdditionalCostsInPrice !== false
+          ? this.sumAdditionalCosts(this.config) * subData.accumulatedConsumption
+          : 0)
+    };
+    const prev = this.todayUsage;
+    this.todayUsage = usage;
+    const changed =
+      !prev ||
+      Math.round(prev.consumption) !== Math.round(usage.consumption) ||
+      Math.round(prev.cost) !== Math.round(usage.cost);
+    if (changed && this.dailyCostData) this.renderDailyCost();
   },
 
   maxPowerWarningLogged: false,

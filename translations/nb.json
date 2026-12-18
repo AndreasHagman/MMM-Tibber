@@ -6,5 +6,7 @@
   "VOLTAGE": "Spenning",
   "CURRENT": "Strøm",
   "COST PER DAY": "Kostnad per dag",
-  "SUM DAYS": "Siste {days} dager"
+  "SUM DAYS": "Siste {days} dager",
+  "COST AND USAGE PER DAY": "Kostnad og forbruk per dag",
+  "MONTH SO FAR": "{month} hittil"
 }

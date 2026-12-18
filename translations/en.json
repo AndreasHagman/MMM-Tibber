@@ -6,5 +6,7 @@
   "VOLTAGE": "Voltage",
   "CURRENT": "Current",
   "COST PER DAY": "Cost per day",
-  "SUM DAYS": "Last {days} days"
+  "SUM DAYS": "Last {days} days",
+  "COST AND USAGE PER DAY": "Cost and usage per day",
+  "MONTH SO FAR": "{month} so far"
 }

@@ -62,7 +62,7 @@ module.exports = NodeHelper.create({
   },
 
   readTibberData: async function (instanceId, config) {
-    return await this.instances[instanceId].tibberApi.perHour(config.homeId, config.historyHours, Math.min(Math.max(parseInt(config.dailyCostDays, 10) || 7, 1), 31));
+    return await this.instances[instanceId].tibberApi.perHour(config.homeId, config.historyHours, 31 /* enough for the daily bars and month-to-date */);
   },
 
   sendChartData: function (instanceId, consumptions, tibber) {

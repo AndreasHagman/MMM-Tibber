@@ -231,19 +231,23 @@ You can hide each part by setting the config variable to `false`.
 
 ### Daily cost bars
 
-Set `showDailyCost: true` to show small bars below the table with the electricity cost per day for the
-last complete days (today is already in the table). Each bar is labelled with the amount and weekday, with a sum below.
+Set `showDailyCost: true` to show small bars below the table for the last complete days (today is already in the table).
+Each day has two bars side by side: cost (yellow) and consumption in kWh (blue), each labelled with its value, and the weekday below.
+Each kind of bar is scaled to its own highest value, so compare days within one colour.
+Below the bars, a line shows consumption and cost so far this month, including today.
 The cost is Tibber's daily cost plus `additionalCostPerKWH` × consumption when `includeAdditionalCostsInPrice` is true,
 the same rule as "cost today".
 
-| Option               | Default     | Description                                      |
-| -------------------- | ----------- | ------------------------------------------------ |
-| `showDailyCost`      | `false`     | Show the daily cost bars                         |
-| `dailyCostDays`      | `7`         | Number of complete days (1–31)                   |
-| `dailyCostTitle`     | `""`        | Title; empty uses "Cost per day", `null` hides it |
-| `dailyCostBarColor`  | `"#e6e600"` | Bar colour                                       |
-| `dailyCostBarHeight` | `70`        | Height in px of the highest bar                  |
-| `dailyCostShowSum`   | `true`      | Show the sum of the shown days                   |
+| Option                     | Default     | Description                                                           |
+| -------------------------- | ----------- | --------------------------------------------------------------------- |
+| `showDailyCost`            | `false`     | Show the daily bars                                                   |
+| `dailyCostDays`            | `7`         | Number of complete days (1–31)                                        |
+| `dailyCostTitle`           | `""`        | Title; empty uses "Cost and usage per day", `null` hides it            |
+| `dailyCostBarColor`        | `"#e6e600"` | Cost bar colour                                                       |
+| `showDailyConsumption`     | `true`      | Show the kWh bar next to each cost bar                                |
+| `dailyConsumptionBarColor` | `"#6ec6ff"` | kWh bar colour                                                        |
+| `dailyCostBarHeight`       | `70`        | Height in px of the highest bar                                       |
+| `dailyCostSummary`         | `"month"`   | `"month"` (kWh and cost so far this month), `"days"` (sum of shown days) or `"none"` |
 
 ### Include additional costs
 
